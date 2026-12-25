@@ -19,6 +19,8 @@ var (
 	input     string
 	output    string
 	modelFile string
+	maxDepth  int
+	minLeaf   int
 )
 
 // Define the subcommands for train and predict commands
@@ -66,7 +68,7 @@ var RootCmd = &cobra.Command{
 
 			// Train the model
 			fmt.Println("Training model...")
-			model, err := m.Train(instances, headers, target, featureTypes, excludeColumns, 20)
+			model, err := m.Train(instances, headers, target, featureTypes, excludeColumns, maxDepth, minLeaf)
 			if err != nil {
 				utils.LogError("training_error")
 			}
@@ -135,4 +137,6 @@ func init() {
 	RootCmd.PersistentFlags().StringVarP(&input, "input", "i", "", "Input data file (CSV format)")
 	RootCmd.PersistentFlags().StringVarP(&output, "output", "o", "", "Output model file")
 	RootCmd.PersistentFlags().StringVarP(&modelFile, "model", "m", "", "Training model file")
+	RootCmd.PersistentFlags().IntVar(&maxDepth, "max-depth", 20, "Maximum tree depth")
+	RootCmd.PersistentFlags().IntVar(&minLeaf, "min-leaf", 5, "Minimum number of instances per leaf")
 }

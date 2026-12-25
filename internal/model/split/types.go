@@ -8,20 +8,20 @@ import (
 
 // SplitResult holds the result of a feature split evaluation
 type SplitResult struct {
-	Feature      string
 	Value        interface{}
+	Feature      string
 	GainRatio    float64
-	IsContinuous bool
 	Threshold    float64
+	IsContinuous bool
 }
 
 // SplitContext holds the context data needed for split evaluation
 type SplitContext struct {
-	Instances        []t.Instance
-	Features         []string
-	TargetFeature    string
 	FeatureTypes     map[string]string
 	ExcludedFeatures map[string]bool
 	Cache            *cache.FeatureCache
+	TargetFeature    string
+	Instances        []t.Instance
+	Features         []string
 	BaseEntropy      float64
 }

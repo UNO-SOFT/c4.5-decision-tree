@@ -96,7 +96,9 @@ func FilterInstances(instances []t.Instance, feature string, value string, isCon
 	return filteredInstances
 }
 
-// convertRecordToInstance converts a CSV record to an Instance object
+// ConvertRecordToInstance converts a CSV record to an Instance object.
+// Training and prediction must convert values identically, so
+// ConvertPredictionRecordToInstance delegates here.
 func ConvertRecordToInstance(record []string, headers []string, featureTypes map[string]string) t.Instance {
 	instance := make(t.Instance, len(headers))
 
@@ -106,25 +108,24 @@ func ConvertRecordToInstance(record []string, headers []string, featureTypes map
 		// Convert value based on feature type
 		switch featureTypes[header] {
 		case "numerical":
-			convert, err := ConvertStringToNumerical(header)
-			if err != nil {
-				instance[header] = convert
-			} else {
+			if value == "" {
+				instance[header] = nil
+			} else if num, err := ConvertStringToNumerical(value); err != nil {
 				instance[header] = value
+			} else {
+				instance[header] = num
 			}
 		case "date":
-			convert, err := ConvertStringToDate(value)
-			if err != nil {
-				instance[header] = convert
+			if value == "" {
+				instance[header] = nil
 			} else {
-				instance[header] = value
+				instance[header] = ConvertToDateValue(value)
 			}
 		case "timestamp":
-			convert, err := ConvertStringToTimestamp(value)
-			if err != nil {
-				instance[header] = convert
+			if value == "" {
+				instance[header] = nil
 			} else {
-				instance[header] = value
+				instance[header] = ConvertToTimestampValue(value)
 			}
 		default:
 			instance[header] = value

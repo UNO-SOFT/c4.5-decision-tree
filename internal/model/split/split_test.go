@@ -9,9 +9,6 @@ import (
 )
 
 func TestFindBestSplit(t *testing.T) {
-	// Mock instance structure
-	type Instance map[string]interface{}
-
 	instances := []test.Instance{
 		{"feature1": "A", "feature2": 5.0, "target": "Yes"},
 		{"feature1": "B", "feature2": 10.0, "target": "No"},

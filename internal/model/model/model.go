@@ -8,7 +8,7 @@ import (
 )
 
 // TrainModel trains a C4.5 decision tree model with optimizations for large datasets
-func Train(instances []t.Instance, headers []string, targetFeature string, featureTypes map[string]string, excludeColumns []string, maxDepth int) (*t.Model, error) {
+func Train(instances []t.Instance, headers []string, targetFeature string, featureTypes map[string]string, excludeColumns []string, maxDepth int, minInstancesPerLeaf int) (*t.Model, error) {
 	// Validate inputs
 	if len(instances) == 0 {
 		return nil, fmt.Errorf("no instances provided for training")
@@ -36,7 +36,7 @@ func Train(instances []t.Instance, headers []string, targetFeature string, featu
 	cache.PrecomputeFeatureValues(instances, features, targetFeature, featureTypes)
 
 	// Train the decision tree
-	root := C45(instances, features, targetFeature, featureTypes, excludedFeatures, 5, maxDepth, cache) // minInstancesPerLeaf = 5
+	root := C45(instances, features, targetFeature, featureTypes, excludedFeatures, minInstancesPerLeaf, maxDepth, cache)
 
 	// Create and return the model
 	model := &t.Model{

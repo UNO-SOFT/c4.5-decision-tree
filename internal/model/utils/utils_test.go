@@ -8,6 +8,29 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestConvertRecordToInstance(t *testing.T) {
+	headers := []string{"num", "cat"}
+	featureTypes := map[string]string{"num": "numerical", "cat": "categorical"}
+
+	t.Run("numerical values are parsed, not treated as column names", func(t *testing.T) {
+		got := ConvertRecordToInstance([]string{"42", "x"}, headers, featureTypes)
+		assert.Equal(t, float64(42), got["num"])
+		assert.Equal(t, "x", got["cat"])
+	})
+
+	t.Run("empty numerical value becomes nil", func(t *testing.T) {
+		got := ConvertRecordToInstance([]string{"", "y"}, headers, featureTypes)
+		assert.Nil(t, got["num"])
+	})
+
+	t.Run("training and prediction convert identically", func(t *testing.T) {
+		record := []string{"3.5", "z"}
+		assert.Equal(t,
+			ConvertPredictionRecordToInstance(record, headers, featureTypes),
+			ConvertRecordToInstance(record, headers, featureTypes))
+	})
+}
+
 func TestDetectIDColumns(t *testing.T) {
 	stats := &test.DatasetStats{
 		RowCount: 100,

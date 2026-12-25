@@ -78,44 +78,10 @@ func IsTimestampValue(value string) bool {
 	return err2 == nil
 }
 
-// convertPredictionRecordToInstance converts a CSV record to an Instance object for prediction
+// ConvertPredictionRecordToInstance converts a CSV record to an Instance object for prediction.
+// It delegates to ConvertRecordToInstance so training and prediction always convert values identically.
 func ConvertPredictionRecordToInstance(record []string, headers []string, featureTypes map[string]string) t.Instance {
-	instance := make(t.Instance, len(headers))
-
-	for i, value := range record {
-		header := headers[i]
-
-		// Convert value based on feature type
-		switch featureTypes[header] {
-		case "numerical":
-			if value == "" {
-				instance[header] = nil
-			} else {
-				floatVal, err := strconv.ParseFloat(value, 64)
-				if err != nil {
-					instance[header] = value
-				} else {
-					instance[header] = floatVal
-				}
-			}
-		case "date":
-			if value == "" {
-				instance[header] = nil
-			} else {
-				instance[header] = ConvertToDateValue(value)
-			}
-		case "timestamp":
-			if value == "" {
-				instance[header] = nil
-			} else {
-				instance[header] = ConvertToTimestampValue(value)
-			}
-		default:
-			instance[header] = value
-		}
-	}
-
-	return instance
+	return ConvertRecordToInstance(record, headers, featureTypes)
 }
 
 // convertToDateValue converts a string to a date value
