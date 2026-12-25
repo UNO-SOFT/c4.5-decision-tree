@@ -1,0 +1,22 @@
+package entropy
+
+import (
+	"fmt"
+	"github.com/UNO-SOFT/c4.5-decision-tree/model/counter"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/model/types"
+)
+
+// CalculateEntropy calculates the entropy of a dataset
+func CalculateEntropy(instances []t.Instance, targetFeature string) float64 {
+	if len(instances) == 0 {
+		return 0
+	}
+
+	counter := counter.NewClassCounter()
+	for _, instance := range instances {
+		targetVal := fmt.Sprintf("%v", instance[targetFeature])
+		counter.Add(targetVal)
+	}
+
+	return counter.GetEntropy()
+}
