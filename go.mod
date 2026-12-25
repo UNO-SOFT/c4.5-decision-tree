@@ -1,4 +1,4 @@
-module github.com/nyunja/c4.5-decision-tree
+module github.com/UNO-SOFT/c4.5-decision-tree
 
 go 1.23.5
 

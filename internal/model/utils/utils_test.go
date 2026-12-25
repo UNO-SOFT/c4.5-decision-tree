@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	test "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	test "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 	"github.com/stretchr/testify/assert"
 )
 

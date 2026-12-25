@@ -2,8 +2,8 @@
 package split
 
 import (
-	"github.com/nyunja/c4.5-decision-tree/internal/model/cache"
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/cache"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 // SplitResult holds the result of a feature split evaluation

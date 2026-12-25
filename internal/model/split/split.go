@@ -5,9 +5,9 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/nyunja/c4.5-decision-tree/internal/model/cache"
-	"github.com/nyunja/c4.5-decision-tree/internal/model/entropy"
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/cache"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/entropy"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 // FindBestSplit finds the best feature and split point using the feature cache

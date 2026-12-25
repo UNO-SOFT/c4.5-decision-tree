@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/nyunja/c4.5-decision-tree/internal/model/cache"
-	test "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/cache"
+	test "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 func TestFindBestSplit(t *testing.T) {

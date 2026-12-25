@@ -4,8 +4,8 @@ package split
 import (
 	"fmt"
 
-	"github.com/nyunja/c4.5-decision-tree/internal/model/counter"
-	"github.com/nyunja/c4.5-decision-tree/internal/model/entropy"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/counter"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/entropy"
 )
 
 // EvaluateCategoricalFeature evaluates a categorical feature

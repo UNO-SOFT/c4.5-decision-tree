@@ -1,8 +1,8 @@
 package parser
 
 import (
-	tcsv "github.com/nyunja/c4.5-decision-tree/internal/csv"
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	tcsv "github.com/UNO-SOFT/c4.5-decision-tree/internal/csv"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 // PredictionCSVParser efficiently parses a CSV file for prediction (target column may not exist)

@@ -3,7 +3,7 @@ package predict
 import (
 	"testing"
 
-	typ "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	typ "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 // TestPredictClassWithLeafRoot tests the case when the root node is already a leaf

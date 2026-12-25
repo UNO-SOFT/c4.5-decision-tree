@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	test "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	test "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 func TestGetMajorityClass(t *testing.T) {

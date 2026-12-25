@@ -3,8 +3,8 @@ package model
 import (
 	"testing"
 
-	"github.com/nyunja/c4.5-decision-tree/internal/model/cache"
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/cache"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types" // You'll need to replace this with your actual package name
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types" // You'll need to replace this with your actual package name
 )
 
 func TestSaveAndLoadModel(t *testing.T) {

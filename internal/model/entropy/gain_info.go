@@ -3,8 +3,8 @@ package entropy
 import (
 	"math"
 
-	"github.com/nyunja/c4.5-decision-tree/internal/model/counter"
-	t "github.com/nyunja/c4.5-decision-tree/internal/model/types"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/counter"
+	t "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/types"
 )
 
 func GainInfoAndSplitInfo(counter *counter.ClassCounter, instances []t.Instance, infoGain float64, splitInfo float64) (float64, float64) {

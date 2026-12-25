@@ -7,10 +7,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	m "github.com/nyunja/c4.5-decision-tree/internal/model/model"
-	p "github.com/nyunja/c4.5-decision-tree/internal/model/parser"
-	"github.com/nyunja/c4.5-decision-tree/internal/model/predict"
-	"github.com/nyunja/c4.5-decision-tree/internal/model/utils"
+	m "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/model"
+	p "github.com/UNO-SOFT/c4.5-decision-tree/internal/model/parser"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/predict"
+	"github.com/UNO-SOFT/c4.5-decision-tree/internal/model/utils"
 )
 
 var (
